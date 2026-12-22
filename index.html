@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function() {
+    var GA_ID = 'G-3EG2FFJKEN';
+    var isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    if (isLocalDev) return;
+    try { if (/[?&]no_ga=0/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
+    var gaQ = new URLSearchParams(location.search); if (gaQ.get('obs') === '1' || gaQ.get('panel') === '1' || gaQ.get('no_ga') === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="booth.pm"]:not([href*="/search"])') : null;
+      if (!a) return;
+      gtag('event', 'booth_click', { link_url: a.href, link_id: a.id || '', link_text: (a.textContent || '').trim().slice(0, 40) });
+    });
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CDジャケットを無料で作成。画像を選んで文字を入れるだけで、表と裏(曲名・背つき)をA4の1枚に原寸で印刷できます。サイズの表つき。登録不要・スマホでも作れます。画像はどこにも送信しません。">
+<link rel="canonical" href="https://uuhai0625.github.io/cd-jacket/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="CDジャケット作成(無料)|原寸サイズでA4に印刷できるCDジャケットメーカー">
+<meta property="og:description" content="CDジャケットを無料で作成。画像を選んで文字を入れるだけで、表と裏(曲名・背つき)をA4の1枚に原寸で印刷できます。サイズの表つき。登録不要・スマホでも作れます。画像はどこにも送信しません。">
+<meta property="og:url" content="https://uuhai0625.github.io/cd-jacket/">
+<meta property="og:image" content="https://uuhai0625.github.io/cd-jacket/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>CDジャケット作成(無料)|原寸サイズでA4に印刷できるCDジャケットメーカー</title>
+<style>
+  :root {
+    --bg: #f7f4fa;
+    --panel: #ffffff;
+    --border: #d9deea;
+    --field-border: #5f6780;
+    --text: #20222c;
+    --muted: #525a6e;
+    --accent: #6a3d8f;
+    --accent-dark: #452463;
+    --soft: #f1e9f8;
+    --ng: #b3261e;
+    --locked: #b9c3d8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  header { background: var(--accent-dark); color: #fff; padding: 24px 20px 18px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+  header p { margin: 0; font-size: .9rem; }
+  main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 50px; }
+  main > * { min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); grid-template-areas: "img pv" "set pv" "edit pv" "out pv"; column-gap: 18px; align-items: start; }
+  .layout > * { min-width: 0; }
+  #img-card { grid-area: img; } #set-card { grid-area: set; } #edit-card { grid-area: edit; } #out-card { grid-area: out; }
+  #pv-card { grid-area: pv; position: sticky; top: 12px; }
+  section.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  section.card h2 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .desc { color: var(--muted); font-size: .84rem; margin: 0 0 12px; }
+  .fine { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+  .badge { display: inline-block; font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: #fff1cc; color: #7a5600; font-weight: bold; }
+  .hidden { display: none !important; }
+  label.field, div.field { display: block; margin-bottom: 12px; }
+  .lbl { font-size: .85rem; font-weight: bold; display: block; }
+  .hint { font-size: .78rem; color: var(--muted); font-weight: normal; display: block; margin-top: 2px; }
+  select, input[type=number] { margin-top: 5px; min-height: 44px; border: 1px solid var(--field-border); border-radius: 8px; font-size: 1rem; font-family: inherit; background: #fff; color: var(--text); width: 100%; padding: 8px 10px; }
+  input[type=range] { width: 100%; min-height: 36px; accent-color: var(--accent); }
+  .chk { display: flex; gap: 8px; align-items: flex-start; font-size: .86rem; margin: 6px 0 10px; cursor: pointer; }
+  .chk input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex: none; }
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .seg label { min-height: 44px; display: flex; align-items: center; gap: 6px; border: 1px solid var(--field-border); border-radius: 8px; padding: 6px 12px; font-size: .86rem; cursor: pointer; background: #fff; }
+  .seg label.on { border-color: var(--accent); background: var(--soft); font-weight: bold; }
+  .seg label:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+  fieldset.plain { border: none; padding: 0; margin: 0 0 12px; min-width: 0; }
+  fieldset.plain legend { font-size: .85rem; font-weight: bold; padding: 0; margin-bottom: 5px; }
+  .row2 { display: flex; gap: 12px; }
+  .row2 > * { flex: 1; min-width: 0; }
+  .drop { display: block; position: relative; border: 2px dashed var(--locked); border-radius: 12px; padding: 22px 14px; text-align: center; background: #fafbfe; cursor: pointer; }
+  .drop.over { border-color: var(--accent); background: var(--soft); }
+  .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 8px; font-size: .88rem; cursor: pointer; border: 1px solid var(--field-border); background: #fff; color: var(--text); font-family: inherit; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+  .btn.small { min-height: 40px; padding: 6px 12px; font-size: .82rem; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn:focus-visible, a:focus-visible, .pal button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+  .status { font-size: .82rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .status.err { color: var(--ng); font-weight: bold; }
+  .pv-wrap { border: 1px solid var(--border); border-radius: 8px; background: #e4e8f1; overflow: auto; max-height: max(320px, calc(100vh - 300px)); }
+  .pv-empty { padding: 40px 16px; text-align: center; color: var(--muted); font-weight: bold; margin: 0; }
+  .mode-note { font-size: .82rem; margin: 0 0 6px; color: var(--accent-dark); font-weight: bold; min-height: 1.2em; }
+  .pv-wrap canvas { display: block; margin: 0 auto; }
+  .pv-wrap canvas.paint { cursor: crosshair; touch-action: none; }
+  .sum { font-size: .86rem; margin: 0 0 8px; font-weight: bold; color: var(--accent-dark); }
+  .list-wrap { overflow-x: auto; }
+  .guide { font-size: .88rem; }
+  .guide h3 { font-size: .95rem; margin: 14px 0 4px; }
+  .guide ul, .guide ol { padding-left: 1.3em; margin: 6px 0; }
+  .guide li { margin: 4px 0; }
+  .guide table { border-collapse: collapse; font-size: .84rem; margin: 6px 0; }
+  .guide th, .guide td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+  .locked-panel { border: 1px dashed var(--locked); border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); background: #fafbfe; }
+  .locked-panel .lead { color: var(--text); font-weight: bold; }
+  .locked-panel .feat-list { text-align: left; max-width: 620px; margin: 10px auto; font-size: .85rem; padding-left: 1.2em; }
+  .buy-btn { display: inline-block; margin-top: 8px; background: var(--accent-dark); color: #fff; font-weight: bold; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-size: .9rem; }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; font-size: .8rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+  #printArea { display: none; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pv" "img" "set" "edit" "out"; }
+    #pv-card { position: sticky; top: 0; z-index: 5; padding: 8px 12px; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+    #pv-card h2, #pv-card .sum { display: none; }
+    .pv-wrap canvas { width: auto !important; max-width: 100%; max-height: 32vh; }
+  }
+  @media (max-width: 600px) {
+    .row2 { flex-direction: column; gap: 0; }
+    section.card { padding: 16px 12px; }
+  }
+  @media print {
+    @page { size: A4 portrait; margin: 8mm; }
+    body.printing > * { display: none !important; }
+    body.printing > #printArea { display: block !important; }
+    #printArea img { display: block; width: 194mm; height: 275mm; page-break-after: always; break-after: page; }
+    #printArea img:last-child { page-break-after: auto; break-after: auto; }
+  }
+  .btn:focus-within { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+  .pv-wrap canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  details.box { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
+  details.box summary { cursor: pointer; font-size: .86rem; font-weight: bold; min-height: 32px; display: list-item; }
+  .warn { font-size: .84rem; background: #fff6dc; border: 1px solid #e2c56a; border-radius: 8px; padding: 8px 12px; margin: 0 0 8px; color: #5b4300; }
+  input[type=color] { width: 52px; height: 44px; padding: 2px; border: 1px solid var(--field-border); border-radius: 8px; background: #fff; }
+  input[type=text] { min-height: 44px; border: 1px solid var(--field-border); border-radius: 8px; font-size: 1rem; font-family: inherit; padding: 8px 10px; min-width: 0; width: 100%; margin-top: 5px; }
+  textarea { width: 100%; min-height: 84px; margin-top: 5px; border: 1px solid var(--field-border); border-radius: 8px; font-size: 1rem; font-family: inherit; padding: 8px 10px; color: var(--text); }
+  .pv-wrap canvas { max-width: 100%; height: auto; }
+  @media (min-width: 861px) { .pv-wrap canvas { max-height: calc(100vh - 230px); width: auto; } .pv-wrap { max-height: none; } }
+  .sum.err { color: var(--ng); }
+  .ba { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; } .ba figure { margin: 0; flex: 1 1 220px; max-width: 340px; } .ba img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; } .ba figcaption { font-size: .82rem; text-align: center; }
+  input[type=color] { width: 56px; height: 40px; padding: 2px; border: 1px solid var(--field-border); border-radius: 8px; background: #fff; }
+  .cols { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .cols label { font-size: .84rem; font-weight: bold; } .cols input { display: block; margin-top: 4px; }
+</style>
+<!--ANSHIN_CSS_START--><style>:root{--anshin-w:1148px;--anshin-pad:16px}.anshin-strip,.anshin{box-sizing:border-box;width:min(var(--anshin-w),calc(100% - 2 * var(--anshin-pad)));margin-left:auto;margin-right:auto}.anshin-strip{list-style:none;margin-top:10px;margin-bottom:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.8rem;line-height:1.5}.anshin-strip li{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:999px;background:rgba(20,120,90,.07)}.anshin-strip li.anshin-more{border:0;background:none;padding:3px 2px}.anshin-strip a,.anshin a{color:inherit}.anshin{margin-top:18px;margin-bottom:18px;padding:14px 18px;border:1px solid rgba(20,120,90,.45);border-radius:10px;background:rgba(20,120,90,.05);font-size:.86rem;line-height:1.7}.anshin h2{font-size:1rem;margin:0 0 6px}.anshin p{margin:0 0 6px}.anshin ul{margin:0;padding-left:1.2em}.anshin li{margin:3px 0}.anshin details{margin-top:6px}.anshin summary{cursor:pointer;font-weight:bold}.anshin .anshin-meta{margin:8px 0 0;font-size:.8rem;opacity:.85}@media print{.anshin,.anshin-strip{display:none!important}}</style><!--ANSHIN_CSS_END-->
+<!--UPSELL_CSS_START--><style>.upsell-top{box-sizing:border-box;width:min(var(--anshin-w,880px),calc(100% - 2 * var(--anshin-pad,16px)));margin:12px auto 0;font-size:.85rem;line-height:1.6}.upsell-top a{color:inherit}.upsell-assure{list-style:none;margin:12px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.8rem;line-height:1.5}.upsell-assure li{padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:12px;background:rgba(20,120,90,.06)}.upsell-terms{margin:8px 0 0;font-size:.78rem;line-height:1.6;opacity:.85}.upsell-toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;box-sizing:border-box;width:min(520px,calc(100% - 24px));padding:14px 56px 14px 16px;border-radius:12px;background:#fff;color:#222;border:1px solid #c9c2d6;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.88rem;line-height:1.6}.upsell-toast p{margin:0 0 6px;font-weight:bold}.upsell-toast ul{margin:0 0 10px;padding-left:1.2em}.upsell-toast li{margin:2px 0}.upsell-toast .upsell-note{display:block;margin-top:6px;font-size:.75rem;color:#555}.upsell-toast .upsell-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#c9283e;color:#fff;font-weight:bold;text-decoration:none}.upsell-toast.upsell-calm .upsell-go{background:#3f4a63}.upsell-toast .upsell-go:focus-visible,.upsell-toast .upsell-x:focus-visible{outline:3px solid #2560c4;outline-offset:2px}.upsell-toast .upsell-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#555;font-size:1.3rem;line-height:1;cursor:pointer}.upsell-inline{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:2px}@media print{.upsell-top,.upsell-assure,.upsell-terms,.upsell-toast,.upsell-inline{display:none!important}}</style><!--UPSELL_CSS_END-->
+<!--JSONLD_START--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CDジャケットメーカー(表・裏・背を原寸で印刷)","url":"https://uuhai0625.github.io/cd-jacket/","description":"CDジャケットを無料で作成。画像を選んで文字を入れるだけで、表と裏(曲名・背つき)をA4の1枚に原寸で印刷できます。サイズの表つき。登録不要・スマホでも作れます。画像はどこにも送信しません。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}</script><!--JSONLD_END-->
+</head>
+<body>
+
+<header>
+  <h1>CDジャケットメーカー(表・裏・背を原寸で印刷)</h1>
+  <p>画像を選んで文字を入れるだけで、CDケースに入れる紙を作れます。表のジャケットと、曲名の入った裏の紙(背つき)を、A4の1枚に原寸で印刷します。登録不要・スマホでも作れます(印刷はパソコンがおすすめ)</p>
+</header>
+<!--ANSHIN_STRIP_START-->
+<ul class="anshin-strip" aria-label="データの扱い">
+  <li><span aria-hidden="true">✓</span> 入力内容はこの端末の中だけで処理</li>
+  <li><span aria-hidden="true">✓</span> 登録・ログイン不要</li>
+  <li><span aria-hidden="true">✓</span> 仕組みを公開中</li>
+  <li class="anshin-more"><a href="#anshin">データの扱いをくわしく</a></li>
+</ul>
+<!--ANSHIN_STRIP_END-->
+<!--UPSELL_TOP_START--><p class="upsell-top no-print" id="upsellTop">このページは無料のまま使えます。機能を増やしたい方は <a href="#pro-section">買い切り版(¥300・1回払い)<span aria-hidden="true"> ↓</span></a></p><!--UPSELL_TOP_END-->
+
+<main>
+<div class="layout">
+
+  <section class="card" id="pv-card">
+    <h2>見本</h2>
+    <div class="seg" id="viewSeg" role="radiogroup" aria-label="見本に出す面">
+      <label><input type="radio" name="view" value="front" checked> 表</label>
+      <label><input type="radio" name="view" value="back"> 裏と背</label>
+      
+    </div>
+    
+    <p class="sum" id="sum" role="status"></p>
+    <div class="pv-wrap"><canvas id="cv" width="960" height="960" role="img" aria-label="CDジャケットの見本"></canvas></div>
+  </section>
+
+  <section class="card" id="img-card">
+    <h2>① 表のジャケット</h2>
+    <label class="field"><span class="lbl">タイトル(30字まで)</span><input type="text" id="inTitle" maxlength="30" value="よるのまちかど"></label>
+    <label class="field"><span class="lbl">アーティスト名(30字まで)</span><input type="text" id="inArtist" maxlength="30" value="サンプルのおと"></label>
+    <label class="drop" id="drop"><input type="file" id="inFile" accept="image/png,image/jpeg,image/webp"><strong id="dropTitle">ここを押して画像を選ぶ(なくてもよい)</strong><br><span class="hint">1500×1500px以上だと、印刷がきれいです。PNG・JPEG・WebP</span></label>
+    <div class="status" id="imgSt" role="status"></div>
+    <div id="posF" class="hidden">
+      <label class="field"><span class="lbl">画像の大きさ</span><input type="range" id="inZoom" min="100" max="300" value="100"></label>
+      <div class="row2"><label class="field"><span class="lbl">左右の位置</span><input type="range" id="inX" min="0" max="100" value="50"></label>
+      <label class="field"><span class="lbl">上下の位置</span><input type="range" id="inY" min="0" max="100" value="50"></label></div>
+      <button type="button" class="btn small" id="noImg">画像をはずす</button>
+    </div>
+    <label class="field" style="margin-top:10px;"><span class="lbl">デザイン</span><select id="inDesign">
+      <option value="bottom" selected>画像いっぱい・文字は下</option><option value="center">画像いっぱい・文字は中央</option><option value="band">画像の下に帯</option>
+      
+    </select></label>
+    <label class="field"><span class="lbl">書体</span><select id="inFont"><option value="g" selected>ゴシック</option><option value="m">明朝</option>
+      
+    </select></label>
+    <div class="cols"><label>背景の色<input type="color" id="cBase" value="#2b2350"></label><label>飾りの色<input type="color" id="cAcc" value="#f2a65a"></label><label>文字の色<input type="color" id="cText" value="#ffffff"></label></div>
+    <p class="fine">画像を入れると、表の背景の色が見えないデザインもあります(裏と帯では使います)。</p>
+  </section>
+
+  <section class="card" id="set-card">
+    <h2>② 裏の紙(曲名と背)</h2>
+    <label class="field"><span class="lbl">曲名(1行に1曲・20曲まで)</span><textarea id="inTracks" rows="6" maxlength="1500">あかりのつくころ 3:42
+坂道とねこ 4:05
+ひとつ前の駅 3:18
+雨やどり 4:30</textarea><span class="hint">行の最後に「3:42」のように書くと、時間を右にそろえます。番号は自動で付きます</span></label>
+    <div class="status" id="trSt" role="status"></div>
+    <label class="field"><span class="lbl">下の小さい文字(100字まで)</span><input type="text" id="inFoot" maxlength="100" value="© 2026 サンプルのおと"><span class="hint">カバー曲の許諾番号などもここへ。長い時は2行になります</span></label>
+    <label class="field"><span class="lbl">裏の背景</span><select id="inBack"><option value="base" selected>背景の色</option><option value="img">表の画像をうすく敷く</option><option value="white">白</option>
+      
+    </select></label>
+    
+    <label class="chk"><input type="checkbox" id="inSlim"> <span>スリムケース(薄いケース)なので、裏の紙はいらない</span></label>
+  </section>
+
+  <section class="card" id="edit-card">
+    
+    <h2 id="freeLy">③ 歌詞カード(買い切り版)</h2>
+    <p class="fine" id="freeLyP">歌詞カード(4〜16ページの冊子)は<a href="#pro-section">買い切り版</a>で作れます。</p>
+  </section>
+
+  <section class="card" id="out-card">
+    <h2>④ 印刷・保存</h2>
+    <div class="btn-row" style="margin-top:0;">
+      <button type="button" class="btn primary" id="printBtn">ジャケットを印刷する(A4)</button>
+      
+      <button type="button" class="btn" id="pngBtn">表を画像で保存</button>
+      
+    </div>
+    
+    <p class="fine" id="pngNote">表の画像は1000×1000pxで、右下に小さくツール名が入ります(買い切り版は3000×3000px・ツール名なし)。</p>
+    <p class="fine"><strong>印刷の倍率は「100%」(実際のサイズ)にしてください。</strong>「用紙に合わせる」だと大きさが変わります。紙に出る線が5cmなら原寸です。</p>
+    
+    <div class="status" id="outSt" role="status"></div>
+  </section>
+
+</div>
+
+  <section class="card" id="pro-section">
+    <h2>歌詞カードも作れる <span class="badge">買い切り版 ¥300(税込)</span></h2>
+    <div class="locked-panel">
+      <p class="lead">歌詞を貼るだけで、CDケースに入る歌詞カードになります。1回払いで、ネットなしで使えます。</p>
+      <div class="ba" id="ba"></div>
+      <p>このページの機能は無料でそのまま使えます。買い切り版(ダウンロード購入)では、次の機能が増えます:</p>
+      <ul class="feat-list">
+        <li><strong>歌詞カード(4・8・12・16ページ)</strong>: 両面印刷して折ると、順番どおりの冊子になる並びで印刷します。折り返しと文字の大きさは自動です</li>
+        <li><strong>入稿用の画像</strong>: 表・裏・歌詞カードの各ページを、塗り足し3mm・350dpiのPNG(RGB)で保存。対応する形は印刷所で違います</li>
+        <li><strong>配信用の大きい画像</strong>: 表を3000×3000pxで保存(無料版は1000×1000px・小さくツール名入り)</li>
+        <li><strong>デザイン8種・書体4種</strong>: 縦書き・白いふち・レコード風など(無料版は3種・2種)</li>
+        <li><strong>裏に別の画像を使える</strong></li>
+        <li><strong>続きの保存</strong>: 画像も文字もファイルに残して、あとで直せます</li>
+      </ul>
+      <p class="fine">※パソコンで使うHTMLファイルです。スマホでの動作は確かめていません。</p>
+<!--UPSELL_ASSURE_START--><ul class="upsell-assure" aria-label="買い切り版について"><li>¥300(税込)の1回払い・月額なし</li><li>パソコン向けのHTMLファイル(スマホでは開けない機種あり)</li><li>ネットにつながっていなくても動く</li><li>BOOTHで購入(クレジットカード・楽天ペイは手数料なし、コンビニ・銀行払いは別途手数料)</li></ul><!--UPSELL_ASSURE_END-->
+      <a class="buy-btn" href="https://uuhai0625.booth.pm/items/9481194" id="buyLink" target="_blank" rel="noopener">パソコン用の買い切り版を見る(BOOTH・新しいタブ)</a><!--UPSELL_TERMS_START--><p class="upsell-terms">販売者の情報・返品などの販売条件は、BOOTHの商品ページでご確認ください。BOOTHでの購入にはpixivのアカウントが必要です。</p><!--UPSELL_TERMS_END-->
+    </div>
+  </section>
+
+  <section class="card guide" id="guide">
+    <h2>CDジャケットの作り方</h2>
+    <ol>
+      <li>①で画像を選び、タイトルとアーティスト名を入れます。</li>
+      <li>②に曲名を書きます。背の文字は、タイトルとアーティスト名から自動で入ります。</li>
+      <li>④で印刷します。倍率は「100%」、用紙はA4縦です。</li>
+      <li>角の線に合わせて切ります。裏の紙は、点線で両はしを手前と反対側(印刷していない側)へ折ります。</li>
+      <li>表はケースのふたのツメに、裏はCDをのせるトレイをはずして、その下に入れます。</li>
+    </ol>
+    <h3>CDジャケットのサイズ</h3>
+    <table>
+      <tr><th>紙</th><th>幅×高さ</th><th>入れる所</th></tr>
+      <tr><td>表(歌詞カードの1ページ)</td><td>120×120mm</td><td>ふたのツメ</td></tr>
+      <tr><td>裏(バックインレイ)</td><td>150×117.5mm(中138mm+背6mm×2)</td><td>トレイの下</td></tr>
+    </table>
+    <p class="fine">裏の紙の寸法は、日本レコード協会の規格(RIS 203)の、ふつうの12cm CDケースの値です。ケースや印刷所によって少し違うことがあります。入稿する時は、印刷所の型紙に合わせてください。</p>
+    <h3>歌詞カードの作り方・印刷</h3>
+    <p>歌詞カードは、1枚の紙(240×120mm)を真ん中で折ると4ページになります。ページ数は4の倍数にして、A4の両面印刷(短辺とじ)で作ります。8ページなら、1枚目の表が「8・1」、裏が「2・7」、2枚目の表が「6・3」、裏が「4・5」の並びです。<a href="#pro-section">買い切り版</a>は、歌詞を貼るとこの並びで印刷します。</p>
+    <h3>よくある疑問</h3>
+    <ul>
+      <li><strong>コンビニで印刷できる?</strong> 印刷の画面で「PDFに保存」を選び、そのPDFをコンビニのプリントに登録します。縮小する設定は切って、出てきた紙の5cmの線を定規で確かめてください(コンビニでの原寸印刷は、こちらでは試していません)。</li>
+      <li><strong>薄いケース(スリムケース)でも使える?</strong> 表の紙だけ使えます。裏の紙と背はありません。②の「スリムケース」に印を付けてください。</li>
+      <li><strong>紙は何がいい?</strong> 表はすこし厚めの紙や光沢紙、歌詞カードは折りやすいふつうの厚さの両面用の紙が使いやすいです。</li>
+      <li><strong>好きな曲の歌詞を印刷して配ってもいい?</strong> 市販の曲の歌詞やジャケットの絵には著作権があります。人に配ったり売ったりする時は、権利者や管理団体(JASRACなど)の許可が必要なことがほとんどです。歌詞を載せる許可が、曲を録音する許可と別に要ることもあるので、申請先で確かめてください。</li>
+    </ul>
+  </section>
+
+</main>
+
+<!--ANSHIN_START-->
+<section class="anshin" id="anshin" aria-labelledby="anshin-title">
+  <h2 id="anshin-title">データの扱いについて</h2>
+  <p>このページには、入力した内容を受け取る仕組みがありません。文字も画像も、あなたのスマホやパソコンの中だけで処理されます。</p>
+  <ul>
+    <li>画像などのファイルを選んでも、アップロードはされません。端末の中で読み込んで処理します。</li>
+    <li>会員登録・ログイン・メールアドレスの入力はありません。</li>
+    <li>自分で確かめたい方へ: ページを開いたあと機内モードにしても、そのまま使えます。</li>
+  </ul>
+  <details>
+    <summary>もっとくわしく(保存・アクセス解析・公開について)</summary>
+    <ul>
+      <li>保存されるデータは、この端末のこのブラウザの中にだけ残ります(localStorage・sessionStorage)。共用のパソコンでは使い終わったら消してください。</li>
+      <li>アクセス解析(Google Analytics)のため、見たページのURL・参照元・端末やブラウザの種類・おおよその地域(IPアドレスから推定)・Cookieの識別子・BOOTHへのリンクのクリック・どのボタンを押したか(回数や選んだ設定を含む)がGoogleに送られます。目的は利用状況の把握です。入力した文字や画像は送りません。(<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用</a>/<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止めるアドオン</a>。止めてもツールはそのまま使えます)</li>
+      <li>印刷の倍率を100%にして、紙に出る線が5cmになるか確かめてください。</li>
+      <li>処理の中身はすべて公開しています(詳しい方向け: <a href="https://github.com/uuhai0625/cd-jacket" target="_blank" rel="noopener">GitHub</a>)。</li>
+    </ul>
+  </details>
+  <p class="anshin-meta">作っている人: ウーハイ(個人開発)/不具合・ご質問は<a href="https://x.com/uuhai0625" target="_blank" rel="noopener">X(@uuhai0625)</a>へ/<a href="https://uuhai0625.github.io/" target="_blank" rel="noopener">ほかのツール</a>/この説明の更新日: 2026-12-23</p>
+</section>
+<!--ANSHIN_END-->
+
+<footer>
+  <p id="privacyNote">本ツールはブラウザの中で動作し、選んだ画像や入れた文字はどこにも送信されません。</p>
+  <p><a href="https://uuhai0625.booth.pm/" target="_blank" rel="noopener">他のツールも見る(BOOTHショップ)</a></p>
+  <p>不具合・ご要望は X <a href="https://x.com/uuhai0625" target="_blank" rel="noopener">@uuhai0625</a> まで。</p>
+  <p class="related-tools no-print">関連する無料ツール: <a href="https://uuhai0625.github.io/setlist-maker/" target="_blank" rel="noopener">セトリ画像メーカー</a> ・ <a href="https://uuhai0625.github.io/#free-tools">ツール一覧</a></p>
+</footer>
+
+<div id="printArea"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var EDITION = "free"; // "full" で買い切り完全版
+
+  function track(name, params) {
+    if (!window.dataLayer) return;
+    (function () { window.dataLayer.push(arguments); })("event", name, params || {});
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  function setSt(id, msg, err) { var e = $(id); if (!e) return; e.textContent = msg; e.classList.toggle("err", !!err); }
+
+  var CREDIT = true, PNG = 1000;
+  
+
+  // 寸法(mm)。裏はRIS 203の12cm CDケース
+  var FW = 120, BW = 150, BH = 117.5, SP = 6, BLEED = 3;
+  var FONTS = { g: "'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif", m: "'BIZ UDPMincho','Hiragino Mincho ProN','Yu Mincho',serif",
+    
+  };
+  var dirty = false, pic = null, pic2 = null, busy = false, spread = 0;
+  function val(id) { return $(id).value.trim(); }
+  function font() { return FONTS[$("inFont").value]; }
+  var SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "grapheme" }) : null;
+  function chars(t) { return SEG ? Array.from(SEG.segment(t), function (q) { return q.segment; }) : Array.from(t); }
+  // n行に分ける。空白がある題は、空白の所で分ける
+  function split(t, n) {
+    var c = chars(t), o = [], per = Math.ceil(c.length / n), k, i, b; if (!/\s/.test(t.trim())) { for (i = 0; i < n; i++) o.push(c.slice(i * per, i * per + per).join("")); return o.filter(Boolean); }
+    for (k = n; k > 1 && c.length; k--) { per = c.length / k; b = 0; for (i = 1; i < c.length; i++) if (/\s/.test(c[i]) && (!b || Math.abs(i - per) < Math.abs(b - per))) b = i; if (!b) break; o.push(c.slice(0, b).join("")); c = c.slice(b + 1); }
+    o.push(c.join("")); return o.map(function (q) { return q.trim(); }).filter(Boolean);
+  }
+  function lum(c) { var n = parseInt(c.slice(1), 16); return ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) / 255; }
+  function ink(bg) { return lum(bg) > .55 ? "#1d1d1f" : "#ffffff"; }
+
+  // ===== 描く(座標はmm。xは mm に拡大済みのcanvas) =====
+  function setF(x, size, w) { x.font = (w || 700) + " " + size + "px " + font(); }
+  // 幅に入る大きさまで縮めて1行で書く
+  function line(x, t, px, py, maxW, size, w, align) { setF(x, size, w); var k = Math.min(1, maxW / (x.measureText(t).width || 1)); setF(x, size * k, w); x.textAlign = align || "left"; x.textBaseline = "alphabetic"; x.fillText(t, px, py); return size * k; }
+  // 長い題名は2行に分ける
+  function title(x, t, maxW, size) {
+    setF(x, size, 900); if (x.measureText(t).width <= maxW * 1.25) return [t];
+    if (/\s/.test(t)) return split(t, 2);
+    var c = chars(t), best = Math.ceil(c.length / 2), i, sp = -1;
+    for (i = 1; i < c.length - 1; i++) if (/[・、。!?\uFF01\uFF1F~〜]/.test(c[i]) && Math.abs(i + 1 - c.length / 2) < c.length * .3 && (sp < 0 || Math.abs(i + 1 - c.length / 2) < Math.abs(sp - c.length / 2))) sp = i + 1;
+    if (sp > 0) best = sp; return [c.slice(0, best).join(""), c.slice(best).join("")];
+  }
+  function cover(x, im, X, Y, W, H, pos) {
+    var z = pos ? +$("inZoom").value / 100 : 1, k = Math.max(W / im.width, H / im.height) * z, w = im.width * k, h = im.height * k, fx = pos ? +$("inX").value / 100 : .5, fy = pos ? +$("inY").value / 100 : .5;
+    x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip(); x.imageSmoothingQuality = "high"; x.drawImage(im, X - (w - W) * fx, Y - (h - H) * fy, w, h); x.restore();
+  }
+  // 画像がない時の絵: 地の色のグラデーションと丸
+  function art(x, X, Y, W, H) {
+    var ga = x.globalAlpha; x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip();
+    var b = $("cBase").value, a = $("cAcc").value, g = x.createLinearGradient(0, Y, 0, Y + H); g.addColorStop(0, b); g.addColorStop(1, a); x.fillStyle = b; x.fillRect(X, Y, W, H); x.globalAlpha = .55 * ga; x.fillStyle = g; x.fillRect(X, Y, W, H);
+    x.globalAlpha = ga; x.fillStyle = a; x.beginPath(); x.arc(X + W * .68, Y + H * .33, W * .17, 0, 7); x.fill();
+    x.globalAlpha = .75 * ga; x.fillStyle = b; [[0, .7, .1], [.13, .62, .12], [.27, .74, .1], [.39, .56, .13], [.54, .68, .12], [.68, .6, .1], [.8, .72, .2]].forEach(function (r) { x.fillRect(X + W * r[0], Y + H * r[1], W * r[2], H); }); x.restore();
+  }
+  function picture(x, X, Y, W, H) { if (pic) cover(x, pic, X, Y, W, H, true); else art(x, X, Y, W, H); }
+  function shade(x, y0, y1, a) { var g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0," + a + ")"); x.fillStyle = g; x.fillRect(-BLEED, Math.min(y0, y1), FW + BLEED * 2, Math.abs(y1 - y0)); }
+  function drawFront(x) { // 0,0〜120,120。塗り足しは-3〜123
+    var d = $("inDesign").value, t = val("inTitle"), a = val("inArtist"), B = BLEED, F = FW + B * 2, c = $("cText").value, base = $("cBase").value, acc = $("cAcc").value, L, s, i, h, y;
+    var dark = lum(c) > .5;
+    x.fillStyle = base; x.fillRect(-B, -B, F, F);
+    function block(cx, bottom, W, size, align) { L = title(x, t, W, size); y = bottom; for (i = L.length - 1; i >= 0; i--) { h = line(x, L[i], cx, y, W, size, 900, align); y -= h * 1.2; } return y; }
+    if (d === "bottom") { picture(x, -B, -B, F, F); if (dark) shade(x, 60, FW + B, .7); x.fillStyle = c; if (a) line(x, a, 8, 111, 104, 5.4, 700); block(8, a ? 101 : 110, 104, 13); }
+    else if (d === "center") { picture(x, -B, -B, F, F); if (dark) { x.fillStyle = "rgba(0,0,0,.32)"; x.fillRect(-B, -B, F, F); } x.fillStyle = c; L = title(x, t, 100, 14); block(60, 60 + (L.length > 1 ? 10 : 3), 100, 14, "center"); if (a) { x.fillStyle = acc; x.fillRect(50, L.length > 1 ? 76 : 69, 20, .7); x.fillStyle = c; line(x, a, 60, L.length > 1 ? 85 : 78, 100, 5.4, 700, "center"); } }
+    else if (d === "band") { picture(x, -B, -B, F, 88 + B); x.fillStyle = base; x.fillRect(-B, 88, F, 35); x.fillStyle = acc; x.fillRect(-B, 88, F, 1.4); x.fillStyle = c; L = title(x, t, 104, 11); L.length > 1 ? block(8, 108.5, 104, 8.6) : block(8, 104, 104, 11); if (a) line(x, a, 8, 114.5, 104, 4.8, 700); }
+    
+  }
+  
+  function tracks() { return $("inTracks").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 20).map(function (s) { var m = s.match(/^(.*?\S)[\s\u3000]*[(\uFF08]?((?:\d{1,2}[:\uFF1A])?\d{1,2}[:\uFF1A]\d{2})[)\uFF09]?$/); return m ? [m[1], m[2].replace(/\uFF1A/g, ":")] : [s, ""]; }); }
+  function drawBack(x) { // 0,0〜150,117.5
+    var B = BLEED, k = $("inBack").value, bg = k === "white" ? "#ffffff" : $("cBase").value, c = ink(bg), T = tracks(), t = val("inTitle"), a = val("inArtist");
+    x.fillStyle = bg; x.fillRect(-B, -B, BW + B * 2, BH + B * 2);
+    function veil(im, pos) { x.save(); x.globalAlpha = .3; if (im) cover(x, im, -B, -B, BW + B * 2, BH + B * 2, pos); else art(x, -B, -B, BW + B * 2, BH + B * 2); x.restore(); }
+    if (k === "img") veil(pic, true);
+    
+    x.fillStyle = c; var y = 14, two = T.length > 12, rows = two ? Math.ceil(T.length / 2) : T.length, s, cw = two ? 58 : 118;
+    if (t) { line(x, t, SP + 10, y + 3, 118, 7.5, 900); y += 9; } if (a) { line(x, a, SP + 10, y + 1.5, 118, 4, 700); y += 5; }
+    x.fillStyle = $("cAcc").value; x.fillRect(SP + 10, y + 1, 14, .8); y += 9; x.fillStyle = c;
+    s = Math.min(4.6, (BH - 14 - y) / Math.max(1, rows) / 1.75);
+    T.forEach(function (r, i) { var X = SP + 10 + (two && i >= rows ? 60 : 0), Y = y + s + (i % rows) * s * 1.75; if (!two) Y = y + s + i * s * 1.75; setF(x, s * .85, 700); x.textAlign = "left"; x.fillText((i < 9 ? "0" : "") + (i + 1), X, Y); if (r[1]) line(x, r[1], X + cw, Y, 14, s * .9, 400, "right"); line(x, r[0], X + s * 2.1, Y, cw - s * 2.1 - (r[1] ? s * 3.2 : 0), s, 700); });
+    var ft = val("inFoot"); if (ft) { setF(x, 2.6, 400); var fc = chars(ft), h = Math.ceil(fc.length / 2); if (x.measureText(ft).width > 126) { line(x, fc.slice(0, h).join(""), BW / 2, BH - 7.4, 126, 2.6, 400, "center"); line(x, fc.slice(h).join(""), BW / 2, BH - 4, 126, 2.6, 400, "center"); } else line(x, ft, BW / 2, BH - 5, 126, 2.6, 400, "center"); }
+    // 背: ケースに入れた時に、文字の上側が表を向く
+    [[SP / 2, -1], [BW - SP / 2, 1]].forEach(function (q) { x.save(); x.translate(q[0], BH / 2); x.rotate(q[1] * Math.PI / 2); x.fillStyle = c; x.textBaseline = "middle"; if (t) { setF(x, 3.3, 700); x.textAlign = "left"; var w = x.measureText(t).width; setF(x, 3.3 * Math.min(1, (a ? 66 : 106) / (w || 1)), 700); x.fillText(t, -BH / 2 + 5, 0); } if (a) { setF(x, 2.7, 400); w = x.measureText(a).width; setF(x, 2.7 * Math.min(1, 36 / (w || 1)), 400); x.textAlign = "right"; x.fillText(a, BH / 2 - 5, 0); } x.restore(); });
+  }
+
+  
+
+  // ===== 見本 =====
+  function onMm(cv, s, ox, oy, f) { var x = cv.getContext("2d"); x.save(); x.scale(s, s); x.translate(ox, oy); f(x); x.restore(); }
+  function clipBox(x, X, Y, W, H, f) { x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip(); f(); x.restore(); }
+  function view() { return document.querySelector("input[name=view]:checked").value; }
+  function preview() {
+    var v = view(), cv = $("cv"), slim = $("inSlim").checked;
+    document.querySelectorAll("#viewSeg label").forEach(function (l) { l.classList.toggle("on", l.querySelector("input").checked); });
+    
+    cv.setAttribute("aria-label", "見本: " + ({ front: "表のジャケット", back: "裏の紙と背", book: "歌詞カード" })[v] + "「" + val("inTitle") + "」");
+    if (v === "back") {
+      cv.width = 1200; cv.height = 940; if (slim) { onMm(cv, 8, 0, 0, function (x) { x.fillStyle = "#e9e6ee"; x.fillRect(0, 0, 150, 118); x.fillStyle = "#4a4456"; line(x, "スリムケースなので、裏の紙はありません", 75, 60, 130, 6, 700, "center"); }); $("sum").textContent = "裏の紙は印刷しません"; return; }
+      onMm(cv, 8, 0, 0, function (x) { drawBack(x); x.strokeStyle = "rgba(128,128,128,.8)"; x.lineWidth = .25; x.setLineDash([1.5, 1]); [SP, BW - SP].forEach(function (q) { x.beginPath(); x.moveTo(q, 0); x.lineTo(q, BH); x.stroke(); }); });
+      $("sum").textContent = "150×117.5mm(点線は背を折る所。印刷では紙の外に出ます)"; return;
+    }
+    
+    cv.width = cv.height = 960; onMm(cv, 8, 0, 0, drawFront); $("sum").textContent = "120×120mm";
+  }
+  function render() {
+    $("posF").classList.toggle("hidden", !pic);
+    var tn = $("inTracks").value.split(/\r?\n/).filter(function (q) { return q.trim(); }).length; setSt("trSt", tn > 20 ? "20曲まで入ります。残りの" + (tn - 20) + "曲は入りません。" : "", true);
+    
+    preview();
+  }
+  var timer = 0; function later() { clearTimeout(timer); timer = setTimeout(function () { timer = 0; render(); }, 120); }
+  function flush() { if (timer) { clearTimeout(timer); timer = 0; render(); } }
+  document.querySelector(".layout").addEventListener("input", function (e) { if (e.target.type !== "file" && e.target.name !== "view") later(); });
+  document.querySelectorAll("input[name=view]").forEach(function (e) { e.addEventListener("change", preview); });
+  var footAuto = true; $("inFoot").addEventListener("input", function () { footAuto = false; });
+  $("inArtist").addEventListener("input", function () { if (footAuto) $("inFoot").value = val("inArtist") ? "© 2026 " + val("inArtist") : ""; });
+  // 見本の文字が残っていたら知らせる
+  function left(ids) { return ids.some(function (id) { return /サンプル|ここに歌詞を書きます/.test($(id).value); }) ? "見本の文字(「サンプル」など)が残っています。" : ""; }
+  function show(v) { var r = document.querySelector('input[name=view][value="' + v + '"]'); if (r && !r.checked) { r.checked = true; later(); } }
+  ["inTracks", "inFoot", "inBack", "inSlim"].forEach(function (id) { $(id).addEventListener("input", function () { show("back"); }); });
+  ["inTitle", "inArtist", "inDesign"].forEach(function (id) { $(id).addEventListener("input", function () { show("front"); }); });
+  function load(f, st, done) {
+    if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { setSt(st, "PNG・JPEG・WebPの画像を選んでください。", true); return; }
+    if (f.size > 40 * 1024 * 1024) { setSt(st, "画像が大きすぎます(40MBまで)。", true); return; }
+    var u = URL.createObjectURL(f), im = new Image(); setSt(st, "読み込んでいます…");
+    im.onload = function () {
+      if (im.width * im.height > 50000000) { URL.revokeObjectURL(u); setSt(st, "画像の画素数が多すぎます(5000万画素まで)。", true); return; }
+      done(im); dirty = true; setSt(st, "読み込みました(" + im.width + "×" + im.height + "px)。" + (Math.min(im.width, im.height) < 1000 ? "小さめなので、印刷がぼやけることがあります。" : "")); render();
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); setSt(st, "画像を読み込めませんでした。", true); }; im.src = u;
+  }
+  function wire(input, drop, st, done) {
+    $(input).addEventListener("change", function () { load(this.files && this.files[0], st, done); this.value = ""; });
+    ["dragenter", "dragover"].forEach(function (ev) { $(drop).addEventListener(ev, function (e) { e.preventDefault(); this.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { $(drop).addEventListener(ev, function (e) { e.preventDefault(); this.classList.remove("over"); }); });
+    $(drop).addEventListener("drop", function (e) { load(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0], st, done); });
+  }
+  function setPic(im) { pic = im; $("dropTitle").textContent = im ? "画像を選び直す" : "ここを押して画像を選ぶ(なくてもよい)"; if (im) show("front"); }
+  wire("inFile", "drop", "imgSt", setPic);
+  $("noImg").addEventListener("click", function () { setPic(null); setSt("imgSt", "画像をはずしました。"); render(); $("inFile").focus(); });
+  
+
+  // ===== 保存・印刷 =====
+  function toBlob(c) { return new Promise(function (res, rej) { c.toBlob(function (b) { c.width = c.height = 0; if (b) res(b); else rej(new Error("blob")); }, "image/png"); }); }
+  function down(b, name) { var a = document.createElement("a"), u = URL.createObjectURL(b); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000); }
+  function canvas(w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+  $("pngBtn").addEventListener("click", function () {
+    flush(); var c = canvas(PNG, PNG); onMm(c, PNG / FW, 0, 0, drawFront);
+    if (CREDIT) { var x = c.getContext("2d"), t = "CDジャケットメーカー(無料版)"; x.font = "400 15px sans-serif"; x.textAlign = "right"; x.textBaseline = "bottom"; x.lineWidth = 3; x.strokeStyle = "rgba(0,0,0,.45)"; x.strokeText(t, PNG - 8, PNG - 6); x.fillStyle = "#fff"; x.fillText(t, PNG - 8, PNG - 6); }
+    toBlob(c).then(function (b) { down(b, "CDジャケット_表.png"); setSt("outSt", "表の画像(" + PNG + "×" + PNG + "px)を保存しました。" + left(["inTitle", "inArtist"])); track("cd_png", { design: $("inDesign").value }); }, function () { setSt("outSt", "画像を作れませんでした。", true); });
+  });
+  // 切る線(角のしるし)と折る線
+  function marks(x, X, Y, W, H, folds) {
+    x.strokeStyle = "#000"; x.lineWidth = .15; x.setLineDash([]); x.beginPath();
+    [[X, Y, -1, -1], [X + W, Y, 1, -1], [X, Y + H, -1, 1], [X + W, Y + H, 1, 1]].forEach(function (p) { x.moveTo(p[0] + p[2] * 3.5, p[1]); x.lineTo(p[0] + p[2] * 8, p[1]); x.moveTo(p[0], p[1] + p[3] * 3.5); x.lineTo(p[0], p[1] + p[3] * 8); }); x.stroke();
+    x.setLineDash([1, .7]); x.beginPath(); (folds || []).forEach(function (q) { x.moveTo(X + q, Y - 3.5); x.lineTo(X + q, Y - 8); x.moveTo(X + q, Y + H + 3.5); x.lineTo(X + q, Y + H + 8); }); x.stroke(); x.setLineDash([]);
+  }
+  function small(x, t, X, Y, align) { x.fillStyle = "#444"; x.font = "400 3px sans-serif"; x.textAlign = align || "left"; x.textBaseline = "alphabetic"; x.fillText(t, X, Y); }
+  function ruler(x, X, Y) { x.strokeStyle = "#000"; x.lineWidth = .2; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + 50, Y); x.moveTo(X, Y - 1.5); x.lineTo(X, Y + 1.5); x.moveTo(X + 50, Y - 1.5); x.lineTo(X + 50, Y + 1.5); x.stroke(); small(x, "この線が5cmなら原寸です", X + 53, Y + 1); }
+  function sheet() { var c = canvas(1940, 2750), x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 1940, 2750); return c; }
+  function jacketSheet() {
+    var c = sheet(), slim = $("inSlim").checked;
+    onMm(c, 10, 0, 0, function (x) {
+      clipBox(x, 34, 9, 126, 126, function () { x.translate(37, 12); drawFront(x); }); marks(x, 37, 12, FW, FW);
+      if (!slim) { clipBox(x, 19, 145, 156, 123.5, function () { x.translate(22, 148); drawBack(x); }); marks(x, 22, 148, BW, BH, [SP, BW - SP]); }
+      if (!slim) small(x, "下の紙は、点線の所を印刷していない側へ折る", 42, 143.5); ruler(x, 42, 138.5);
+      if (CREDIT) small(x, "CDジャケットメーカー(無料版) uuhai0625.github.io/cd-jacket/", 190, 274.5, "right");
+    }); return c;
+  }
+  
+  var urls = [];
+  function clearPrint() { $("printArea").textContent = ""; urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = []; document.body.classList.remove("printing"); }
+  window.addEventListener("afterprint", function () { setTimeout(function () { if (!busy) clearPrint(); }, 500); });
+  function lock(on) { busy = on; ["img-card", "set-card", "edit-card"].forEach(function (id) { $(id).inert = on; }); document.querySelectorAll("#out-card button").forEach(function (b) { b.disabled = on; }); if (!on) render(); }
+  function out(pages, msg, ev) {
+    clearPrint(); lock(true); var ch = Promise.resolve(), from = document.activeElement;
+    pages.forEach(function (p, i) { ch = ch.then(function () { setSt("outSt", "印刷用のページを作っています…(" + (i + 1) + "/" + pages.length + ")"); return toBlob(typeof p === "function" ? p() : p); }).then(function (b) { return new Promise(function (res, rej) { var u = URL.createObjectURL(b), im = new Image(); urls.push(u); im.alt = "印刷ページ" + (i + 1); im.onload = res; im.onerror = rej; im.src = u; $("printArea").appendChild(im); }); }); });
+    ch.then(function () { lock(false); document.body.classList.add("printing"); setSt("outSt", msg); track(ev, { design: $("inDesign").value, pages: pages.length }); $(ev === "cd_book" ? "bookBtn" : "printBtn").focus(); window.print(); })
+      .catch(function () { lock(false); clearPrint(); setSt("outSt", "印刷用のページを作れませんでした。", true); });
+  }
+  $("printBtn").addEventListener("click", function () { flush(); if (!busy) out([jacketSheet], "印刷の画面を開きました。用紙はA4縦、倍率は100%にしてください。" + left(["inTitle", "inArtist", "inTracks", "inFoot"]), "cd_print"); });
+  // 直した内容が消えないように、離れる時に確かめる
+  document.querySelector(".layout").addEventListener("input", function (e) { if (e.target.name !== "view") dirty = true; });
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  if (EDITION === "full") {
+    $("pro-section").classList.add("hidden"); $("freeLy").classList.add("hidden"); $("freeLyP").classList.add("hidden"); $("pngNote").classList.add("hidden");
+  }
+  if (EDITION !== "full") {
+    $("ba").innerHTML = '<figure><img src="book.png" width="680" height="340" loading="lazy" alt="買い切り版で作った歌詞カードの見開き"><figcaption>歌詞カードの中のページ</figcaption></figure><figure><img src="designs.png" width="680" height="340" loading="lazy" alt="買い切り版で増えるデザインの見本"><figcaption>買い切り版のデザイン(一部)</figcaption></figure>';
+    $("privacyNote").innerHTML = '選んだ画像や入れた文字はどこにも送信されません(このブラウザの中で処理します)。このページではアクセス解析(Google Analytics)を使っていて、見たページ・押したボタン・買い切り版の案内の表示・選んだデザインなどがGoogleに送られます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用について</a>';
+  }
+  render();
+})();
+</script>
+<!--UPSELL_JS_START-->
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  if (q.get("obs") === "1" || document.documentElement.classList.contains("obs")) return;
+  // 小さな案内(トースト)は、買い切り版がパソコン向けなので、マウス操作の広い画面でだけ出す
+  var pc = !!(window.matchMedia && matchMedia("(pointer:fine) and (min-width:720px)").matches);
+  var buy = document.getElementById("buyLink");
+  var pro = document.getElementById("pro-section");
+  if (!buy || !pro) return;
+  var FEATS = [], CALM = false;
+  var path = location.pathname.replace(/index\.html$/, "");
+  var KEY_CLOSED = "upsell_closed_until:" + path, KEY_SHOWN = "upsell_shown:" + path;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function gtagEv(name, p) { if (!window.dataLayer) return; (function () { window.dataLayer.push(arguments); })("event", name, p || {}); }
+
+  var shown = false;
+  function blocked() {
+    if (shown || sess(KEY_SHOWN) === "1") return true;
+    var until = Number(store(KEY_CLOSED) || 0);
+    return until && Date.now() < until;
+  }
+  function feats() {
+    if (FEATS.length) return FEATS;
+    var out = [];
+    var lis = pro.querySelectorAll(".feat-list li");
+    for (var i = 0; i < lis.length && out.length < 3; i++) {
+      var all = lis[i].textContent.replace(/\s+/g, " ").trim();
+      if (/スマホ|HTMLファイル|パソコンで使う/.test(all)) continue;
+      var st = lis[i].querySelectorAll("strong");
+      var t = st.length === 1 ? st[0].textContent : all.split(/[::。]/)[0];
+      t = t.replace(/[((][^()()]*[))]/g, "").replace(/\s+/g, " ").trim();
+      if (t.length > 40) t = t.slice(0, 39) + "…";
+      if (t) out.push(t);
+    }
+    return out;
+  }
+  // 「〜してください」「できません」など、失敗の表示が出ていたら案内しない
+  function failed() {
+    var els = document.querySelectorAll('[role="status"], [role="alert"], [aria-live]');
+    for (var i = 0; i < els.length; i++) {
+      if (pro.contains(els[i]) || !els[i].offsetParent) continue;
+      var tx = els[i].textContent;
+      // 「保存しました。…ください」のような成功の案内は失敗に数えない(2026-12-02、成功時に案内が出ていなかった。12/17に「開きました」「読み込みました」も成功に、「作れませんでした」を失敗にした)
+      if (/できません|ませんでした|失敗|エラー/.test(tx) || (/ください|ありません/.test(tx) && !/ました|完了/.test(tx))) return true;
+    }
+    return false;
+  }
+  function proVisible() {
+    var r = pro.getBoundingClientRect();
+    return r.top < innerHeight * 0.8 && r.bottom > 0; // 下に少しかかるだけなら「見えていない」とみなす(2026-12-17)
+  }
+  function show(trigger) {
+    if (!pc || blocked() || (trigger === "action" && failed()) || proVisible()) return;
+    var list = feats();
+    if (!list.length) return;
+    shown = true;
+    sess(KEY_SHOWN, "1");
+    var box = document.createElement("aside");
+    box.className = "upsell-toast" + (CALM ? " upsell-calm" : "");
+    box.setAttribute("aria-label", "買い切り版のご案内");
+    box.setAttribute("aria-live", "polite");
+    document.body.appendChild(box);
+    var p = document.createElement("p");
+    p.textContent = trigger === "limit" && CALM ? "件数が多いときは、パソコン用の買い切り版(¥300・税込)で続けられます:"
+      : trigger === "limit"
+      ? "この先は買い切り版の機能です。パソコン用の買い切り版(¥300・税込)なら:"
+      : CALM ? "件数が多いときや、香典返しの準備をまとめたいときのために、パソコン用の買い切り版(¥300・税込)もあります:" : "うまくできましたか? パソコン用の買い切り版(¥300・税込)なら、さらに:";
+    var ul = document.createElement("ul");
+    list.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var a = document.createElement("a");
+    a.className = "upsell-go";
+    a.id = "upsellToastLink";
+    a.href = buy.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "BOOTHで見る(新しいタブ)";
+    var bg = getComputedStyle(buy).backgroundColor;
+    if (bg && !/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)) a.style.background = bg;
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "upsell-x";
+    x.setAttribute("aria-label", "この案内を閉じる");
+    x.textContent = "×";
+    function close(remember) {
+      if (box.parentNode) box.parentNode.removeChild(box);
+      document.removeEventListener("keydown", onKey);
+      if (remember) store(KEY_CLOSED, String(Date.now() + 7 * 864e5));
+    }
+    // Escはページ側の操作(選択解除など)にも使われるので、案内の中にフォーカスがある時だけ閉じる
+    function onKey(e) { if (e.key === "Escape" && box.contains(document.activeElement)) close(true); }
+    x.addEventListener("click", function () { close(true); });
+    a.addEventListener("click", function () { setTimeout(function () { close(false); }, 0); });
+    document.addEventListener("keydown", onKey);
+    setTimeout(function () {
+      var note = document.createElement("small");
+      note.className = "upsell-note";
+      note.textContent = "スマホではファイルを開けない機種があります";
+      box.appendChild(x); box.appendChild(p); box.appendChild(ul); box.appendChild(a); box.appendChild(note);
+    }, 50);
+    gtagEv("upsell_show", { trigger: trigger });
+  }
+
+  // 保存・コピー・印刷・書き出しを押した直後(結果を受け取れたタイミング)
+  var OK = /保存|コピー|印刷|書き出|ダウンロード|共有|PDF/;
+  var NG = /読み込|リセット|消|削除|このブラウザに保存|確認|イメージを見る|戻/;
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, a[download], input[type=button], input[type=submit]") : null;
+    if (!el || el.closest("#pro-section, .upsell-toast, #anshin")) return;
+    var label = (el.textContent || el.value || "").replace(/\s+/g, " ");
+    if (!OK.test(label) || NG.test(label)) return;
+    setTimeout(function () { show("action"); }, 1500);
+  }, true);
+
+  // 無料版の上限まわり
+  // (1) ページが出す「買い切り版」の一文に、購入欄へのリンクを足す(スマホでも)。🔒のタブは薄く表示されているので入れない
+  // (2) 案内(パソコンのみ)は、はっきりした合図のときだけ出す: 🔒のクリック・買い切り版にふれたalert・
+  //     初めて出た「〜まで/のみ/以降/入っていません」の上限の一文(計算のたびに出る誘導文や、同じ文の描き直しでは出さない)
+  var SKIP = "#pro-section, .upsell-toast, .upsell-top, #anshin, a, button, label, select, option, h1, h2, h3, .badge, header, footer, nav, textarea, pre, code, [contenteditable], svg";
+  var LIMIT = /まで|のみ|以降|入っていません/;
+  var seenText = {}, ready = false;
+  function goPro(e) {
+    if (e) e.preventDefault();
+    pro.setAttribute("tabindex", "-1");
+    pro.scrollIntoView({ behavior: "smooth", block: "start" });
+    pro.focus({ preventScroll: true });
+  }
+  function linkify(root, deep) {
+    var limitHit = false;
+    var els = root.matches("p, div, span, li") ? [root] : [];
+    if (deep) els = els.concat([].slice.call(root.querySelectorAll("p, div, span, li")));
+    els.forEach(function (el) {
+      if (el.closest(SKIP) || el.closest('[role="radio"], [role="option"], [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])') || el.querySelector("a, button, p, div, li, input, label")) return;
+      // 選択肢の「○○(買い切り版)」ではなく、文として買い切り版にふれている要素だけ
+      var own = "";
+      for (var n = el.firstChild; n; n = n.nodeType === 1 && n.className === "upsell-inline" ? null : n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+      own = own.trim();
+      if (own.indexOf("買い切り版") < 0 || /[((]買い切り版[))]$/.test(own) || /^🔒/.test(own)) return;
+      var key = own.replace(/\d+/g, "#");
+      if (ready && !seenText[key] && LIMIT.test(own) && !el.closest(".teaser, #teaser, [id$=teaser], #tz")) limitHit = true;
+      seenText[key] = 1;
+      if (el.querySelector(".upsell-inline")) return;
+      var a = document.createElement("a");
+      a.className = "upsell-inline";
+      a.href = "#pro-section";
+      a.setAttribute("aria-label", "くわしく:買い切り版の説明へ移動");
+      a.textContent = "くわしく";
+      var ar = document.createElement("span");
+      ar.setAttribute("aria-hidden", "true");
+      ar.textContent = " ↓";
+      a.appendChild(ar);
+      a.addEventListener("click", goPro);
+      el.appendChild(document.createTextNode(" "));
+      el.appendChild(a);
+    });
+    return limitHit;
+  }
+  linkify(document.body, true);
+  setTimeout(function () { ready = true; }, 1500);
+  var topLink = document.querySelector("#upsellTop a");
+  if (topLink) topLink.addEventListener("click", goPro);
+  new MutationObserver(function (ms) {
+    // 変わったところだけを調べる(足された要素はその中も、文字の変更は親要素だけ)
+    var hit = false, done = new Set();
+    function check(t, deep) {
+      if (!t || t.nodeType !== 1 || done.has(t) || t.closest(".upsell-toast")) return;
+      done.add(t);
+      if (linkify(t, deep)) hit = true;
+    }
+    ms.forEach(function (m) {
+      if (m.type === "characterData") { check(m.target.parentNode, false); return; }
+      check(m.target, false);
+      for (var i = 0; i < m.addedNodes.length; i++) if (m.addedNodes[i].nodeType === 1) check(m.addedNodes[i], true);
+    });
+    if (hit) setTimeout(function () { show("limit"); }, 800);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, div, span, li") : null;
+    var first = el && el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : "";
+    if (!/^\s*🔒/.test(first) || e.target.closest("#pro-section")) return;
+    if (pc) setTimeout(function () { show("limit"); }, 300); else goPro();
+  }, true);
+  var origAlert = window.alert;
+  window.alert = function (msg) {
+    var r = origAlert.apply(window, arguments);
+    if (/買い切り版/.test(String(msg))) setTimeout(function () { show("limit"); }, 300);
+    return r;
+  };
+})();
+</script>
+<!--UPSELL_JS_END-->
+</body>
+</html>
